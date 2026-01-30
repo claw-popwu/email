@@ -1,0 +1,22 @@
+{
+  "name": "email",
+  "version": "1.0.0",
+  "description": "Send and receive emails via SMTP/POP3",
+  "main": "skill.js",
+  "type": "module",
+  "clawdbot": {
+    "channels": ["telegram", "whatsapp", "discord"],
+    "commands": {
+      "email": {
+        "send": "Send an email",
+        "inbox": "Check inbox",
+        "recent": "Get recent emails"
+      }
+    }
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.0",
+    "poplib": "^0.1.0",
+    "emailjs-mime-parser": "^2.0.7"
+  }
+}
