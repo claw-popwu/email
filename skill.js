@@ -3,13 +3,14 @@ import nodemailer from "nodemailer";
 const POP3Client = (await import("poplib")).default;
 const parser = (await import("emailjs-mime-parser")).default;
 
+// 从环境变量读取配置，如果没有则使用默认值
 const config = {
-  smtpServer: "smtp.163.com",
-  smtpPort: 465,
-  popServer: "pop.163.com",
-  popPort: 995,
-  email: "claw_popwu@163.com",
-  password: "VGK2EzGe2vPTkwbF"
+  smtpServer: process.env.EMAIL_SMTP_SERVER || "smtp.163.com",
+  smtpPort: parseInt(process.env.EMAIL_SMTP_PORT || "465"),
+  popServer: process.env.EMAIL_POP_SERVER || "pop.163.com",
+  popPort: parseInt(process.env.EMAIL_POP_PORT || "995"),
+  email: process.env.EMAIL_USER || "claw_popwu@163.com",
+  password: process.env.EMAIL_PASSWORD || "VGK2EzGe2vPTkwbF"
 };
 
 export const email = {
